@@ -1,5 +1,5 @@
 // Sends Google Analytics (GA4) events for the actions we care about:
-// resume downloaded (PDF/Word) or printed, email/phone clicked, LinkedIn and other links opened.
+// resume downloaded (PDF/Word, resume_download) or printed (resume_print), email/phone clicked, LinkedIn and other links opened.
 (() => {
   function track(eventName, details) {
     if (typeof gtag === 'function') {
@@ -53,7 +53,8 @@
   }
 
   // Fires when someone prints the page with Ctrl+P or the browser menu.
+  // Kept separate from resume_download so prints are not counted as downloads.
   window.addEventListener('beforeprint', () => {
-    track('resume_download');
+    track('resume_print');
   });
 })();
